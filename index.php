@@ -11,7 +11,14 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('Pragma: no-cache');
 header('Expires: 0');
 
-$AFP_LICENSE_KEY = '64eb006dbccf11023018cf340be6ab9f';
+// A chave de licenca NAO fica no codigo (o repositorio e versionado).
+// Cadastre a variavel de ambiente AFP_LICENSE_KEY na hospedagem (Vercel: Settings > Environment Variables).
+$AFP_LICENSE_KEY = getenv('AFP_LICENSE_KEY') ?: ($_SERVER['AFP_LICENSE_KEY'] ?? '');
+if ($AFP_LICENSE_KEY === '') {
+    http_response_code(503);
+    echo '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Configuracao pendente</title></head><body style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0f0f1a;color:#ff6b35;font-family:sans-serif;text-align:center;padding:20px;margin:0"><div style="max-width:520px"><h1>Configuracao pendente</h1><p style="color:#bbb">A variavel de ambiente AFP_LICENSE_KEY nao esta definida no servidor.</p></div></body></html>';
+    exit;
+}
 $AFP_APP_SLUG    = 'rotina_produtiva';
 $AFP_API_URL     = 'https://eva.igorstorm.com/api/render.php';
 
